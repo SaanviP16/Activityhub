@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Student Dashboard</title>
+
+<style>
+body{
+ background:#e8f6ff;
+ font-family:Arial;
+}
+
+.header{
+ background:#006d77;
+ color:white;
+ padding:15px;
+ font-size:22px;
+ text-align:center;
+}
+
+.container{
+ width:80%;
+ margin:auto;
+ margin-top:30px;
+ background:white;
+ padding:20px;
+ border-radius:10px;
+ box-shadow:0 0 10px rgba(0,0,0,0.2);
+}
+
+button{
+ background:#118ab2;
+ color:white;
+ border:none;
+ padding:8px 15px;
+ border-radius:5px;
+ cursor:pointer;
+}
+button:hover{
+ background:green;
+}
+
+.activity{
+ border:1px solid #ccc;
+ padding:15px;
+ margin:10px 0;
+ border-radius:8px;
+}
+
+#myList{
+ background:#f8fff1;
+ padding:10px;
+ border-radius:8px;
+ margin-top:15px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+Student Dashboard
+</div>
+
+<div class="container">
+
+<h2>Available Activities</h2>
+
+<div class="activity">
+<h3>Coding Club</h3>
+<p>Workshops, Hackathons, Coding Practice</p>
+<button onclick="goRegister('Coding Club')">Register</button>
+</div>
+
+<div class="activity">
+<h3>Basketball Tournament</h3>
+<p>Compete with best players!</p>
+<button onclick="goRegister('Basketball Tournament')">Register</button>
+</div>
+
+<div class="activity">
+<h3>Art Exhibition</h3>
+<p>Showcase your creativity</p>
+<button onclick="goRegister('Art Exhibition')">Register</button>
+</div>
+
+<h2>My Registered Activities</h2>
+<div id="myList"></div>
+
+</div>
+
+<script>
+// Redirect to Registration Page + store activity name
+function goRegister(activity){
+  localStorage.setItem("selectedActivity", activity);
+  window.location.href = "codingform.html";
+}
+
+// Show registered activities list
+function show(){
+ let data = JSON.parse(localStorage.getItem("students")) || [];
+ document.getElementById("myList").innerHTML =
+   data.length ? data.join("<br>") : "No registrations yet";
+}
+
+show();
+</script>
+
+</body>
+</html>
