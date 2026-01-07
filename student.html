@@ -3,19 +3,24 @@
 <head>
 <title>Student Dashboard</title>
 
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <style>
 body{
  background:#e8f6ff;
  font-family:Arial;
+ margin:0;
 }
 
 .header{
  background:#006d77;
  color:white;
- padding:15px;
- font-size:22px;
+ padding:18px;
+ font-size:24px;
  text-align:center;
+ animation: fadeDown 1s ease;
 }
+
 
 .container{
  width:80%;
@@ -25,7 +30,9 @@ body{
  padding:20px;
  border-radius:10px;
  box-shadow:0 0 10px rgba(0,0,0,0.2);
+ animation: fadeIn 1s ease;
 }
+
 
 button{
  background:#118ab2;
@@ -34,23 +41,89 @@ button{
  padding:8px 15px;
  border-radius:5px;
  cursor:pointer;
+ transition:0.3s ease;
 }
 button:hover{
- background:green;
+ background:#06d6a0;
+ transform:scale(1.1);
 }
+
 
 .activity{
  border:1px solid #ccc;
  padding:15px;
  margin:10px 0;
  border-radius:8px;
+ transition:0.4s ease;
+ animation: popUp 0.7s ease;
 }
+
+.activity:hover{
+ transform: translateY(-5px);
+ box-shadow:0 4px 12px rgba(0,0,0,0.2);
+}
+
 
 #myList{
  background:#f8fff1;
  padding:10px;
  border-radius:8px;
  margin-top:15px;
+ animation: slideUp 1s ease;
+}
+
+
+@media (max-width: 900px){
+ .container{
+  width:90%;
+ }
+ .header{
+  font-size:22px;
+ }
+}
+
+
+@media (max-width: 600px){
+ .container{
+  width:95%;
+  padding:15px;
+ }
+ .header{
+  font-size:20px;
+  padding:12px;
+ }
+ h2{
+  font-size:18px;
+ }
+ .activity{
+  font-size:14px;
+ }
+ button{
+  width:100%;
+  padding:10px;
+ }
+}
+
+
+
+@keyframes fadeIn{
+ from{opacity:0; transform:scale(0.98);}
+ to{opacity:1; transform:scale(1);}
+}
+
+@keyframes fadeDown{
+ from{opacity:0; transform:translateY(-20px);}
+ to{opacity:1; transform:translateY(0);}
+}
+
+@keyframes popUp{
+ from{opacity:0; transform:translateY(20px);}
+ to{opacity:1; transform:translateY(0);}
+}
+
+@keyframes slideUp{
+ from{opacity:0; transform:translateY(20px);}
+ to{opacity:1; transform:translateY(0);}
 }
 </style>
 </head>
@@ -58,7 +131,7 @@ button:hover{
 <body>
 
 <div class="header">
-Student Dashboard
+ Student Dashboard
 </div>
 
 <div class="container">
@@ -83,27 +156,68 @@ Student Dashboard
 <button onclick="goRegister('Art Exhibition')">Register</button>
 </div>
 
-<h2>My Registered Activities</h2>
+<h2>Registered Activities</h2>
 <div id="myList"></div>
 
 </div>
 
 <script>
-// Redirect to Registration Page + store activity name
+
+
 function goRegister(activity){
   localStorage.setItem("selectedActivity", activity);
-  window.location.href = "codingform.html";
+
+  if(activity === "Coding Club"){
+    window.location.href = "codingform.html";
+  }
+  else if(activity === "Basketball Tournament"){
+    window.location.href = "basketball.html";
+  }
+  else if(activity === "Art Exhibition"){
+    window.location.href = "art.html";
+  }
 }
 
 // Show registered activities list
 function show(){
- let data = JSON.parse(localStorage.getItem("students")) || [];
- document.getElementById("myList").innerHTML =
-   data.length ? data.join("<br>") : "No registrations yet";
+  let data = JSON.parse(localStorage.getItem("students")) || [];
+
+  if(data.length === 0){
+    document.getElementById("myList").innerHTML = "No registrations yet";
+    return;
+  }
+
+
+
+
+  let html = "";
+
+  data.forEach((s, i) => {
+    html += `
+      <div style="
+        background:#f1f1f1;
+        padding:10px;
+        margin:8px 0;
+        border-radius:8px;
+        border:1px solid #ccc;
+      ">
+        <b>Activity ${i+1}</b><br>
+        Name: ${s.name}<br>
+        Email: ${s.email}<br>
+        Phone: ${s.phone || "Not given"}<br>
+        Course: ${s.course}<br>
+        Year: ${s.year}<br>
+        Event: ${s.event}
+      </div>
+    `;
+  });
+
+  document.getElementById("myList").innerHTML = html;
 }
 
 show();
 </script>
+
 
 </body>
 </html>

@@ -7,6 +7,7 @@
 body{
  background:#fff3cd;
  font-family:Arial;
+ animation:fadeIn 1s ease;
 }
 
 .header{
@@ -15,6 +16,7 @@ body{
  padding:15px;
  text-align:center;
  font-size:22px;
+ animation:slideDown 1s ease;
 }
 
 .box{
@@ -25,6 +27,7 @@ body{
  margin-top:40px;
  border-radius:10px;
  box-shadow:0 0 10px rgba(0,0,0,0.2);
+ animation:zoomIn 0.8s ease;
 }
 
 button{
@@ -34,10 +37,52 @@ button{
  border:none;
  border-radius:6px;
  cursor:pointer;
+ transition:.3s;
 }
 
-button:hover{background:green;}
+button:hover{
+ background:green;
+ transform:scale(1.05);
+}
 
+.student-box{
+ padding:10px;
+ border-radius:8px;
+ border:1px solid #ccc;
+ margin:10px 0;
+ background:#f8f8f8;
+ animation:itemPop 0.6s ease;
+}
+
+@keyframes fadeIn{
+ from{opacity:0}
+ to{opacity:1}
+}
+
+@keyframes slideDown{
+ from{transform:translateY(-40px);opacity:0}
+ to{transform:translateY(0);opacity:1}
+}
+
+@keyframes zoomIn{
+ from{transform:scale(.9);opacity:0}
+ to{transform:scale(1);opacity:1}
+}
+
+@keyframes itemPop{
+ from{transform:translateY(20px);opacity:0}
+ to{transform:translateY(0);opacity:1}
+}
+
+@media(max-width:900px){
+ .box{width:85%}
+}
+
+@media(max-width:600px){
+ .box{width:95%;padding:15px}
+ .header{font-size:18px}
+ button{width:100%}
+}
 </style>
 </head>
 
@@ -49,6 +94,7 @@ Admin Dashboard
 
 <div class="box">
 <h2>Student Registrations</h2>
+
 <div id="data"></div>
 
 <br>
@@ -57,18 +103,32 @@ Admin Dashboard
 
 <script>
 function show(){
- let list = JSON.parse(localStorage.getItem("students")) || [];
- if(list.length==0){
-  document.getElementById("data").innerHTML="No Registrations Yet";
+ let list=JSON.parse(localStorage.getItem("students"))||[];
+ if(list.length===0){
+     document.getElementById("data").innerHTML="<b>No Registrations Yet</b>";
+     return;
  }
- else{
-  document.getElementById("data").innerHTML=list.join("<br>");
- }
+ list.sort((a,b)=>a.time-b.time);
+ let html="";
+ list.forEach((s,index)=>{
+   html+=`
+     <div class="student-box">
+        <b>Student ${index+1}</b><br>
+        Name : ${s.name}<br>
+        Email : ${s.email}<br>
+        Phone : ${s.phone||"Not Given"}<br>
+        Gender : ${s.gender||"Not Selected"}<br>
+        Course : ${s.course||"Not Selected"}<br>
+        Year : ${s.year||"Not Selected"}<br>
+        Event : ${s.event||"Not Mentioned"}
+     </div>`;
+ });
+ document.getElementById("data").innerHTML=html;
 }
 
 function clearData(){
  localStorage.removeItem("students");
- alert("All Data Cleared");
+ alert("All registrations cleared");
  show();
 }
 

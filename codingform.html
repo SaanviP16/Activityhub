@@ -14,10 +14,10 @@
     </div>
 
     <div class="container"> 
-        <form class="regform" onsubmit="register(event)">
-            
-            <h2>Activity Registration</h2>
 
+        
+        <form class="regform" onsubmit="registerStudent(event)">
+            
             <label>Full Name</label>
             <input type="text" id="name" placeholder="Enter your full name" required><br>
 
@@ -44,12 +44,12 @@
                 <option>Diploma</option>
             </select><br>
 
-            <label>YEAR</label>
+            <label>Year</label>
             <div class="checkbox-group">
-                <label><input type="checkbox"> First</label>
-                <label><input type="checkbox"> Second</label>
-                <label><input type="checkbox"> Third</label>
-                <label><input type="checkbox"> Fourth</label>
+                <label><input type="checkbox" value="First"> First</label>
+                <label><input type="checkbox" value="Second"> Second</label>
+                <label><input type="checkbox" value="Third"> Third</label>
+                <label><input type="checkbox" value="Fourth"> Fourth</label>
             </div><br>
 
             <div class="buttons">
@@ -62,16 +62,53 @@
 </div>
 
 <script>
-function register(e){
-    e.preventDefault();
+function registerStudent(event){
+    event.preventDefault();  
+
+    let name   = document.getElementById("name").value;
+    let email  = document.getElementById("email").value;
+    let phone  = document.getElementById("phone").value;
+    let gender = document.getElementById("gender").value;
+    let course = document.getElementById("course").value;
+
+    
+    let years = document.querySelectorAll(".checkbox-group input");
+    let selectedYears = [];
+    years.forEach(y =>{
+        if(y.checked){
+            selectedYears.push(y.value);
+        }
+    });
+
+    if(name === "" || email === ""){
+        alert("Please fill required fields");
+        return;
+    }
 
     
     let list = JSON.parse(localStorage.getItem("students")) || [];
-    list.push("Registered Event");
+
+    
+    let student = {
+        name : name,
+        email: email,
+        phone: phone,
+        gender: gender,
+        course: course,
+        year: selectedYears.join(", "),
+        event: "Coding"   
+    };
+
+    
+    list.push(student);
+
+
     localStorage.setItem("students", JSON.stringify(list));
 
-    alert("Registration Successful!");
-    window.location.href = "student.html";
+    alert("Registered Successfully!");
+
+    
+    document.querySelector(".regform").reset();
 }
 </script>
 

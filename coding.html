@@ -1,104 +1,160 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Coding Club</title>
-  <style>
-    body {
-      font-family: 'Poppins', sans-serif;
-      margin: 0;
-      padding: 0;
-      background: #d6d6db;
-      color: #f5f5f5;
-      text-align: center;
-    }
-    header {
-      background:  #006d77;
-      padding: 32px 16px;
-    }
-    header h1 {
-      margin: 0;
-      font-size: 40px;
-    }
-    section {
-      max-width: 800px;
-      margin: 32px auto;
-      padding: 16px 32px;
-      background: #efeff0;
-      border-radius: 10px;
-      box-shadow: 0 0 15px rgba(110, 148, 151, 0.3);
-      color:#0b0a0a;
-    }
-    h2 {
-      color:#568e99;
-    }
-    p {
-      line-height: 30px;
-      font-size: 18px;
-    }
-    .register-btn {
-      display: inline-block;
-      margin-top: 20px;
-      background:#ef476f;
-      color: #0d0c0c;
-      padding: 12px 25px;
-      border: none;
-      border-radius: 25px;
-      font-size: 18px;
-      text-decoration: none;
-      transition: 0.3s;
-    }
-    .register-btn:hover {
-      background: #006d77;
-      transform: scale(1.05);
-    }
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Coding Club</title>
+<style>
+body {
+  font-family: 'Poppins', sans-serif;
+  margin: 0;
+  padding: 0;
+  background: #d6d6db;
+  color: #0b0a0a;
+  text-align: center;
+  animation: fadeInBody 1s ease;
+}
 
-    footer {
-      margin-top: 32px;
-      padding: 16px;
-      background: #006d77;
-      color: #0b0a0a;
-      font-size: 15px;
-    }
-    button{
-      background-color: #ef476f;
-    }
-  </style>
+header {
+  background: #006d77;
+  padding: 32px 16px;
+  animation: slideDown 0.8s ease;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 40px;
+  color: #f5f5f5;
+  animation: popIn 0.8s ease;
+}
+
+header p {
+  color: #f5f5f5;
+  font-size: 18px;
+  margin-top: 8px;
+}
+
+section {
+  max-width: 800px;
+  margin: 32px auto;
+  padding: 16px 32px;
+  background: #efeff0;
+  border-radius: 10px;
+  box-shadow: 0 0 15px rgba(110, 148, 151, 0.3);
+  animation: fadeUp 0.9s ease;
+}
+
+h2 {
+  color: #568e99;
+  margin-top: 24px;
+  animation: popIn 0.8s ease;
+}
+
+p {
+  line-height: 28px;
+  font-size: 18px;
+  margin-bottom: 20px;
+  animation: fadeUp 1s ease;
+}
+
+button, .register-btn {
+  background-color: #ef476f;
+  color: #0d0c0c;
+  padding: 12px 25px;
+  border: none;
+  border-radius: 25px;
+  font-size: 18px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-top: 16px;
+}
+
+button:hover, .register-btn:hover {
+  background: #006d77;
+  transform: scale(1.05);
+}
+
+footer {
+  margin-top: 32px;
+  padding: 16px;
+  background: #006d77;
+  color: #f5f5f5;
+  font-size: 15px;
+  animation: slideUp 1s ease;
+}
+
+@keyframes fadeInBody{
+  from{opacity:0;}
+  to{opacity:1;}
+}
+
+@keyframes slideDown{
+  from{transform:translateY(-30px);opacity:0;}
+  to{transform:translateY(0);opacity:1;}
+}
+
+@keyframes slideUp{
+  from{transform:translateY(30px);opacity:0;}
+  to{transform:translateY(0);opacity:1;}
+}
+
+@keyframes fadeUp{
+  from{opacity:0; transform: translateY(20px);}
+  to{opacity:1; transform: translateY(0);}
+}
+
+@keyframes popIn{
+  from{opacity:0; transform: scale(0.9);}
+  to{opacity:1; transform: scale(1);}
+}
+
+@media(max-width:900px){
+  header h1{font-size:32px;}
+  header p{font-size:16px;}
+  section{padding:16px 24px;}
+}
+
+@media(max-width:600px){
+  header h1{font-size:28px;}
+  section{padding:12px 16px;}
+  p{font-size:16px; line-height:24px;}
+  button{width:90%;}
+}
+</style>
 </head>
 <body>
 
-  <header>
-    <h1>Coding Club</h1>
-    <p>Where creativity meets code!</p>
-  </header>
+<header>
+  <h1>Coding Club</h1>
+  <p>Where creativity meets code!</p>
+</header>
 
-  <section>
-    <h2>About Us</h2>
-    <p>
-      The Coding Club is a community of passionate learners, problem solvers, and innovators.
-      We organize workshops, hackathons, and weekly coding challenges to help members sharpen
-      their skills in programming, web development, AI, and more.
-    </p>
+<section>
+  <h2>About Us</h2>
+  <p>
+    The Coding Club is a community of passionate learners, problem solvers, and innovators.
+    We organize workshops, hackathons, and weekly coding challenges to help members sharpen
+    their skills in programming, web development, AI, and more.
+  </p>
 
-    <h2>Our Mission</h2>
-    <p>
-      To inspire students to explore the world of technology and empower them with the tools
-      to build real-world solutions through code.
-    </p>
+  <h2>Our Mission</h2>
+  <p>
+    To inspire students to explore the world of technology and empower them with the tools
+    to build real-world solutions through code.
+  </p>
 
-    <h2>Join Us</h2>
-    <p>
-      Whether you're a beginner or an experienced developer, our club provides a space to learn,
-      collaborate, and create amazing projects together.
-    </p>
+  <h2>Join Us</h2>
+  <p>
+    Whether you're a beginner or an experienced developer, our club provides a space to learn,
+    collaborate, and create amazing projects together.
+  </p>
 
-    <form action="codingform.html"><button type="submit">REGISTER</button></form>
-  </section>
+  <form action="codingform.html"><button type="submit">REGISTER</button></form>
+</section>
 
-  <footer class="footer">
-     2025 Coding club
-  </footer>
+<footer>
+   2025 Coding Club
+</footer>
 
 </body>
 </html>
